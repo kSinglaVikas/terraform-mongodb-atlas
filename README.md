@@ -126,3 +126,7 @@ Both stacks include offline tests using a mocked Atlas provider:
 (cd project && terraform test)
 (cd clusters && terraform test)
 ```
+
+## License
+
+Released under the [MIT License](LICENSE).
