@@ -1,0 +1,36 @@
+# Apply the project stack for aws-prod first. Then, from clusters/:
+#   cp vars/aws-prod.tfvars.example vars/aws-prod.tfvars
+#   terraform workspace select -or-create aws-prod
+#   terraform plan -var-file=vars/aws-prod.tfvars
+project_name = "aws-prod"
+
+clusters = {
+  # Replica set that scales between M30 and M60, with a separate reporting node
+  "orders" = {
+    instance_size         = "M30"
+    disk_size_gb          = 100
+    compute_auto_scaling  = { max_instance_size = "M60" }
+    analytics             = { instance_size = "M30" }
+    point_in_time_restore = true
+
+    backup_policy = {
+      reference_hour_of_day    = 2
+      reference_minute_of_hour = 0
+      restore_window_days          = 7
+      hourly                       = { frequency_interval = 6, retention_value = 2 }
+      daily                        = { retention_value = 7 }
+      weekly                       = [{ frequency_interval = 1, retention_value = 4 }]  # Sunday
+      monthly                      = [{ frequency_interval = 1, retention_value = 12 }] # 1st of month
+    }
+  }
+
+  # Sharded cluster
+  "events" = {
+    instance_size        = "M50"
+    shards               = 2
+    compute_auto_scaling = { min_instance_size = "M40", max_instance_size = "M80" }
+  }
+
+  # Smallest useful definition
+  "internal-tools" = { instance_size = "M10" }
+}

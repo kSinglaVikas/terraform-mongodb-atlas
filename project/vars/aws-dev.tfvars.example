@@ -1,0 +1,18 @@
+# Copy to vars/aws-dev.tfvars, then run:
+#   terraform workspace select -or-create aws-dev
+#   terraform plan -var-file=vars/aws-dev.tfvars
+org              = "dev"
+name             = "aws-dev"
+cloud_provider   = "AWS"
+region           = "US_EAST_1"
+atlas_cidr_block = "10.8.0.0/21"
+tags             = { environment = "dev" }
+
+peering = {
+  network_cidr = "10.0.0.0/16"
+  aws = {
+    account_id = "123456789012"
+    vpc_id     = "vpc-0123456789abcdef0"
+    region     = "us-east-1"
+  }
+}

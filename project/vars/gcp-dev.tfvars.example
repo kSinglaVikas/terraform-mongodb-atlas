@@ -1,0 +1,18 @@
+# Copy to vars/gcp-dev.tfvars, then run:
+#   terraform workspace select -or-create gcp-dev
+#   terraform plan -var-file=vars/gcp-dev.tfvars
+#
+# GCP: one Atlas network covers every region, so give it a larger CIDR.
+org              = "dev"
+name             = "gcp-dev"
+cloud_provider   = "GCP"
+region           = "CENTRAL_US"
+atlas_cidr_block = "10.64.0.0/18"
+
+peering = {
+  network_cidr = "10.2.0.0/16"
+  gcp = {
+    project_id   = "my-gcp-project"
+    network_name = "default"
+  }
+}

@@ -1,0 +1,26 @@
+# Apply the project stack for aws-dev first. Then, from clusters/:
+#   cp vars/aws-dev.tfvars.example vars/aws-dev.tfvars
+#   terraform workspace select -or-create aws-dev
+#   terraform plan -var-file=vars/aws-dev.tfvars
+project_name = "aws-dev"
+
+clusters = {
+  # Replica set that scales between M30 and M60, with a separate reporting node
+  "orders" = {
+    instance_size         = "M30"
+    disk_size_gb          = 100
+    compute_auto_scaling  = { max_instance_size = "M60" }
+    analytics             = { instance_size = "M30" }
+    point_in_time_restore = true
+  }
+
+  # Sharded cluster
+  "events" = {
+    instance_size        = "M50"
+    shards               = 2
+    compute_auto_scaling = { min_instance_size = "M40", max_instance_size = "M80" }
+  }
+
+  # Smallest useful definition
+  "internal-tools" = { instance_size = "M10" }
+}

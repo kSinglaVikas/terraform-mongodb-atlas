@@ -1,0 +1,7 @@
+# Copy to project/common.auto.tfvars and list your Atlas Organization IDs.
+# Terraform loads *.auto.tfvars automatically for every project workspace,
+# and each project's .tfvars simply picks which key to use via `org = "..."`.
+orgs = {
+  prod = "000000000000000000000001"
+  dev  = "000000000000000000000002"
+}
